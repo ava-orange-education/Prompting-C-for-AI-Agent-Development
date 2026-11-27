@@ -1,0 +1,4 @@
+Summarize this log file for a non-technical manager.
+Keep it under 3 bullet points.
+
+{{$input}}

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Chapter04_Understanding</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Several Semantic Kernel APIs used here (embeddings, function choice) ship
+         behind experimental diagnostics. Suppressing them keeps the sample
+         buildable without turning off nullable or other safety checks. -->
+    <NoWarn>$(NoWarn);SKEXP0001;SKEXP0010;SKEXP0020;SKEXP0050;SKEXP0060;SKEXP0070</NoWarn>
+    <!-- AutoGenSample is a separate net9.0 project nested in this folder; exclude
+         it so this net10.0 project does not try to compile its files. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);AutoGenSample\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SemanticKernel" Version="1.77.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- McpClientSnippet references the ModelContextProtocol client package, which
+         is intentionally not referenced here so the core sample restores offline.
+         It is kept as a reference listing and excluded from compilation. -->
+    <Compile Remove="Snippets\McpClientSnippet.cs" />
+  </ItemGroup>
+
+</Project>
